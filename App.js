@@ -1,20 +1,32 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+import DespesasRecentes from "./screens/DespesasRecentes";
+import GerenciarDespesa from "./screens/GerenciarDespesa";
+import TodasDespesas from "./screens/TodasDespesas";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="DespesasRecentes">
+        <Stack.Screen
+          name="DespesasRecentes"
+          component={DespesasRecentes}
+          options={{ title: "Despesas Recentes" }}
+        />
+        <Stack.Screen
+          name="GerenciarDespesa"
+          component={GerenciarDespesa}
+          options={{ title: "Gerenciar Despesa" }}
+        />
+        <Stack.Screen
+          name="TodasDespesas"
+          component={TodasDespesas}
+          options={{ title: "Todas as Despesas" }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
